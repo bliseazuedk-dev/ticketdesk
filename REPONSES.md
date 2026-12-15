@@ -18,7 +18,7 @@ Si `main` avait reçu d'autres commits de son côté, Git aurait dû créer un c
 Supprimer le fichier crée un nouveau commit, mais l'ancien commit contient toujours le secret et reste consultable dans l'historique. Quelqu'un qui a accès au dépôt peut le retrouver, donc il faut révoquer le secret et en changer.
 
 ## E1
-Le workflow s'est lancé quand j'ai fait un `push` sur `main`. Il a tourné sur une machine virtuelle Ubuntu prêtée par GitHub (`ubuntu-latest`). Il a duré environ 14 à 18 secondes.
+Le workflow s'est lancé quand j'ai fait un `push` sur `main`. Il a tourné sur une machine virtuelle Ubuntu /prêtée par GitHub (`ubuntu-latest`). Il a duré environ 14 à 18 secondes.
 
 ## E2
 Cette ligne donne au job le droit de lire le code, et rien d'autre. C'est le principe du moindre privilège : on ne donne que ce qui est nécessaire.
