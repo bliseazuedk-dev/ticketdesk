@@ -36,3 +36,21 @@ Ligne du journal : `AssertionError: 3 != 5` (le test attendait 5, la fonction a 
 Si le script finit toujours par `exit 0`, la CI croit que tout va bien, même quand le test échoue. Le workflow reste vert alors que l'application est cassée, et une erreur peut être fusionnée ou déployée sans que personne ne le sache.
 
 **À retenir :** `exit 0` = succès, tout autre code = échec. Un script qui dit toujours « OK » est une CI qui ment.
+
+# Réponses — TP 2
+
+## A1
+-rwxr-x--- : le premier "-" = fichier ordinaire ; rwx = propriétaire (lire, écrire, exécuter) ;
+r-x = groupe (lire, exécuter) ; --- = autres (rien). Octal : 7 5 0 = 750.
+
+## A2
+Un fichier part de 666 (pas de x à la création). L'umask 0022 retire w au groupe et aux autres :
+666 - 022 = 644. Avec 0002, on retire seulement w aux autres : 664. Pas 666 car l'umask
+sert justement à restreindre les droits par défaut. (Mon umask : 0022, mon fichier : 644.)
+
+## A3
+/etc/passwd doit être lisible par tous : les programmes y associent un UID à un nom
+d'utilisateur. Il ne contient plus les mots de passe (le "x"). /etc/shadow contient les
+empreintes des mots de passe, donc seul root (et le groupe shadow) peut le lire : j'ai eu
+"Permission denied". chmod 777 donne tous les droits à tout le monde : c'est dangereux ;
+il faut trouver le bon propriétaire/groupe et donner le droit minimal nécessaire.
